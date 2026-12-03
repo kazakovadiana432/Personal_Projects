@@ -32,6 +32,14 @@ def page_providers() -> None:
     show.columns = ["Rank", "Provider", "Model", "Input USD / 1M", "Output USD / 1M", "Blended USD / 1M", "Notes"]
     st.dataframe(show, width="stretch", hide_index=True)
     st.plotly_chart(provider_comparison_chart(view, task), width="stretch")
+    cheapest = view.iloc[0]
+    most_expensive = view.iloc[-1]
+    st.caption(
+        f"Cheapest blend: {cheapest['provider']} {cheapest['model']} at "
+        f"{cheapest['blended_usd_per_1m']:.2f} per 1M. "
+        f"The most expensive blend: {most_expensive['provider']} {most_expensive['model']} at "
+        f"{most_expensive['blended_usd_per_1m']:.2f} per 1M."
+    )
 
 
 pages = {
