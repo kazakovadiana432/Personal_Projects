@@ -71,6 +71,17 @@ def page_gpu() -> None:
     st.dataframe(show, width="stretch", hide_index=True)
     st.plotly_chart(utilization_chart(scenarios), width="stretch")
 
+    full_utilization = utilization_scenarios(
+        hourly,
+        float(gpu["tokens_per_second_at_100pct"]),
+        [1.0],
+        customer_price,
+    ).iloc[0]
+    st.caption(
+        f"Even at 100% utilization the assumed GPU costs {full_utilization['cost_usd_per_1m']:.2f} per 1M tokens. "
+        "A cheap API can still be the lower bill when this throughput and this hourly rate are the planning numbers."
+    )
+
 
 
 pages = {
