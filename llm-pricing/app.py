@@ -11,7 +11,6 @@ sys.path.insert(0, str(ROOT))
 
 from src.charts import margin_chart, provider_comparison_chart
 from src.pricing import compare_providers, for_task
-from utils.loaders import load_yaml
 from src.gpu_model import utilization_scenarios, utilization_chart
 from src.economics import calculate_margin, calculate_monthly_cost
 from utils.loaders import SCENARIOS_CSV, load_csv, load_yaml, validate_scenarios
