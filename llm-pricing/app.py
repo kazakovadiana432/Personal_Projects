@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 from src.charts import provider_comparison_chart
 from src.pricing import compare_providers, for_task
 from utils.loaders import load_yaml
-from src.gpu_model import utilization_scenarios
+from src.gpu_model import utilization_scenarios, utilization_chart
 
 CONFIG = load_yaml()
 PRICES = compare_providers()
@@ -61,14 +61,15 @@ def page_gpu() -> None:
         levels,
         customer_price,
     )
-    show = scenarios.copy()
-    show["utilization"] = show["utilization"].map(lambda value: f"{value:.0%}")
-    show["cost_per_token"] = show["cost_per_token"].map(lambda value: f"${value:.8f}")
+    show = scenarios.copy() 
+    show["utilization"] = show["utilization"].map("{:.0%}".format)
+    show["cost_per_token"] = show["cost_per_token"].map("{:.8f}".format)
     show["cost_usd_per_1m"] = show["cost_usd_per_1m"].map("{:.2f}".format)
     show["margin_usd_per_1m"] = show["margin_usd_per_1m"].map("{:.2f}".format)
-    show["margin_pct"] = show["margin_pct"].map(lambda value: f"{value:.1%}")
+    show["margin_pct"] = show["margin_pct"].map("{:.1%}".format)
     show.columns = ["Utilization", "Cost per token", "Cost per 1M", "Margin per 1M", "Margin %"]
     st.dataframe(show, width="stretch", hide_index=True)
+    st.plotly_chart(utilization_chart(scenarios), width="stretch")
 
 
 

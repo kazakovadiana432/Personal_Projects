@@ -5,6 +5,8 @@ because more tokens share that price.
 """
 
 import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
 
 from src.economics import calculate_margin
 
@@ -31,3 +33,15 @@ def utilization_scenarios(
             }
         )
     return pd.DataFrame(rows)
+
+def utilization_chart(scenarios: pd.DataFrame) -> go.Figure:
+    """Cost and margin per 1M tokens at each utilization."""
+    plotted = scenarios.rename(columns={"cost_usd_per_1m": "Cost", "margin_usd_per_1m": "Margin"})
+    return px.line(
+        plotted,
+        x="utilization",
+        y=["Cost", "Margin"],
+        markers=True,
+        title="Cost and margin per 1M tokens at each utilization",
+        labels={"utilization": "Utilization", "value": "USD per 1M tokens"},
+    )
