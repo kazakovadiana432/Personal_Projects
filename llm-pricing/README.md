@@ -30,6 +30,14 @@ python -m venv .venv
 
 `utils/loaders.py` reads the yaml and the csv files and rejects a missing column, a negative price, or two models for the same provider and task.
 
+`src/pricing.py` turns the two list prices into one blended price and ranks the models for a task, cheapest first.
+
+`src/economics.py` works out the monthly bill and the margin against the customer price.
+
+`src/gpu_model.py` takes the hourly GPU price and spreads it over the tokens produced at each utilization. The GPU chart lives in that file.
+
+`src/charts.py` draws the provider price chart and the margin chart. `app.py` is the three pages: provider prices, unit economics, and GPU utilization.
+
 ## Assumptions
 
 Prices were copied from each provider's public price page on 2 December 2026.
@@ -66,3 +74,15 @@ Classification uses the small high-volume model.
 | Google | gemini-3.8-flash | $0.75 | $3.75 |
 | DeepSeek | deepseek-flash | $0.30 | $1.20 |
 | Nebius | Nemotron-3.5-Lightning | $0.06 | $0.24 |
+
+A few limits sit on these prices. Haiku's rate is for prompts up to 100k tokens. Gemini 3.8 Flash doubles on 1 January 2027. The DeepSeek rows are the peak rate, and off-peak is half. Gemini's output price includes thinking tokens. Cache, batch, long context, and regional uplifts are left out. DeepSeek publishes two models, so support and classification both use Flash.
+
+## How a bill is calculated
+
+The blended price per 1M tokens is 80% of the input price plus 20% of the output price. That mix is only for the ranking on the first page. A monthly bill uses the input and output lengths from the scenario.
+
+Revenue is all tokens, input plus output, times the customer price. The default is $1.50 per 1M. Margin is revenue minus the inference bill.
+
+The GPU is one H100 at $2.50 an hour for 730 hours, so $1,825 for the month whether the card is busy or idle. At full speed the assumption is 2,500 tokens a second. A busier card produces more tokens in that same hour, so each token costs less. The monthly bill stays $1,825. The table uses 30%, 50%, 70%, and 90%.
+
+On the unit economics page a single task can be edited in the sidebar. Self-serve is coding only. Product team is coding plus support. Enterprise is coding, support, and classification. An account with more than one task is the sum of those tasks, each on the model routed to it.
