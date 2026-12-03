@@ -18,6 +18,8 @@ PRICES = compare_providers()
 def page_providers() -> None:
     st.header("Provider pricing comparison")
     task = st.selectbox("Task", PRICES["task"].drop_duplicates().tolist())
+    view = for_task(PRICES, task)
+    show = view[["rank", "provider", "model", "input_usd_per_1m", "output_usd_per_1m", "blended_usd_per_1m", "notes"]].copy()
     st.write(
         "One current model per provider, chosen for this task. "
         "Coding uses the advanced model, support the balanced model, "
@@ -25,8 +27,11 @@ def page_providers() -> None:
         "The blended column prices an 80% input / 20% output mix. "
         "The chart compares the bill, not the quality."
     )
-    st.dataframe(for_task(PRICES, task), width="stretch", hide_index=True)
-    st.plotly_chart(provider_comparison_chart(for_task(PRICES, task), task), width="stretch")
+    for column in ["input_usd_per_1m", "output_usd_per_1m", "blended_usd_per_1m"]:
+        show[column] = show[column].map("{:.2f}".format)
+    show.columns = ["Rank", "Provider", "Model", "Input USD / 1M", "Output USD / 1M", "Blended USD / 1M", "Notes"]
+    st.dataframe(show, width="stretch", hide_index=True)
+    st.plotly_chart(provider_comparison_chart(view, task), width="stretch")
 
 
 pages = {
