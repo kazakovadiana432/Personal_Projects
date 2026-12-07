@@ -18,8 +18,6 @@ python -m venv .venv
 .venv\Scripts\streamlit run app.py
 ```
 
-`notebooks/exploration.ipynb` calls the same functions.
-
 ## What each part does
 
 `config/providers.yaml` holds predefined rules and assumptions for the GPU, the default customer price and share in input/output tokens.
