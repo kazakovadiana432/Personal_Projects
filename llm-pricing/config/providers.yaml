@@ -1,0 +1,29 @@
+# Everything in this file is an assumption. This is used to turn list prices into a monthly bill or a GPU cost. List prices live in data/providers.csv.
+
+price_as_of: 2026-12-02
+
+# Share of tokens that are input vs output when we quote one blended price per 1M.
+blend:
+  input_share: 0.80
+  output_share: 0.20
+
+gpu:
+  name: H100
+  hourly_usd: 2.50
+  tokens_per_second_at_100pct: 2500
+  hours_per_month: 730
+
+# What the infrastructure company charges its own customer, per 1M tokens (input and output counted together)
+customer:
+  price_usd_per_1m: 1.50
+
+defaults:
+  monthly_requests: 100000
+  avg_input_tokens: 800
+  avg_output_tokens: 200
+
+utilization_levels:
+  - 0.30
+  - 0.50
+  - 0.70
+  - 0.90

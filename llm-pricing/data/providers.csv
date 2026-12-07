@@ -1,0 +1,16 @@
+provider,model,task,input_usd_per_1m,output_usd_per_1m,price_as_of,notes
+OpenAI,gpt-6.2-astra,Coding agent,8.00,40.00,2026-12-02,Current top model. Standard list price. Cache and batch excluded.
+OpenAI,gpt-6.2-sol,Support chatbot,2.00,10.00,2026-12-02,Current balanced model for a conversation. Cache and batch excluded.
+OpenAI,gpt-6-luna,Classification,0.10,0.50,2026-12-02,Current small model for high volume. Cache and batch excluded.
+Anthropic,claude-opus-5-5,Coding agent,4.00,20.00,2026-12-02,The model Anthropic tells you to start with for agentic coding. Cache and batch excluded.
+Anthropic,claude-sonnet-5-5,Support chatbot,2.00,10.00,2026-12-02,Current fast general model. Cache and batch excluded.
+Anthropic,claude-haiku-5-5,Classification,0.10,0.50,2026-12-02,Priced for classification and routing. Rate is for prompts up to 100k tokens.
+Google,gemini-4-carbon,Coding agent,4.00,20.00,2026-12-02,Most capable Gemini 4 model. Standard rate. Output includes thinking tokens.
+Google,gemini-4-hydrogen,Support chatbot,1.50,7.50,2026-12-02,Gemini 4 model for everyday requests. Output includes thinking tokens.
+Google,gemini-3.8-flash,Classification,0.75,3.75,2026-12-02,High-volume Flash rate through 2026-12-31. It doubles on 2027-01-01.
+DeepSeek,deepseek-v4-pro,Coding agent,1.32,3.96,2026-12-02,Peak cache-miss input and peak output. Off-peak is half.
+DeepSeek,deepseek-flash,Support chatbot,0.30,1.20,2026-12-02,DeepSeek publishes two models. The chatbot uses Flash. Peak rate. Off-peak is half.
+DeepSeek,deepseek-flash,Classification,0.30,1.20,2026-12-02,Same Flash rate as support. Peak rate. Off-peak is half.
+Nebius,Kimi-K3.1-Pro,Coding agent,2.00,10.00,2026-12-02,Advanced model Nebius is serving. Cache excluded.
+Nebius,MiniMax-M3.1-Flash,Support chatbot,0.15,0.60,2026-12-02,Flash model Nebius is serving for shorter conversations. Cache excluded.
+Nebius,Nemotron-3.5-Lightning,Classification,0.06,0.24,2026-12-02,Small fast model Nebius is serving. Cache excluded.

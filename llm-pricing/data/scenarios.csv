@@ -1,0 +1,10 @@
+scenario,task,monthly_requests,avg_input_tokens,avg_output_tokens
+Support chatbot,Support chatbot,100000,800,200
+Coding agent,Coding agent,20000,8000,1500
+Classification,Classification,2000000,300,20
+Self-serve developer,Coding agent,2000,8000,1500
+Product team,Coding agent,10000,8000,1500
+Product team,Support chatbot,400000,800,200
+Enterprise platform,Coding agent,80000,8000,1500
+Enterprise platform,Support chatbot,2000000,800,200
+Enterprise platform,Classification,20000000,300,20
